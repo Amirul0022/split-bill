@@ -1,3 +1,4 @@
+import "./globals.css";
 export const metadata = { title: "Split Bill", description: "Aplikasi split bill" };
 
 export default function RootLayout({ children }) {
