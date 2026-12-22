@@ -1,0 +1,98 @@
+﻿# Split Bill
+
+Aplikasi web untuk membagi tagihan bersama.
+
+## Fitur
+- Tambah, lihat, ubah, dan hapus tagihan
+- Unggah foto struk
+- Ringkasan laporan dan ekspor CSV
+- Halaman Dashboard, CSR, dan SSR
+- Server WebSocket (pengguna online dan pesan langsung)
+
+## Menjalankan di lokal
+Backend:
+
+    cd backend
+    pip install -r requirements.txt
+    uvicorn main:app --reload
+
+Frontend:
+
+    cd frontend
+    npm ci
+    npm run dev
+
+WebSocket:
+
+    cd websocket-server
+    npm install
+    node server.js
+
+## Variabel environment
+- DATABASE_URL: koneksi database (backend)
+- FRONTEND_URL: alamat frontend yang diizinkan (backend)
+- PORT: port server WebSocket
+- TZ: zona waktu, contoh Asia/Makassar
+
+## Pengujian
+
+    cd backend
+    pip install httpx
+    python -m pytest -v
+
+## Online
+- Frontend: https://resilient-smile-production-0c268442.up.railway.app
+- WebSocket: https://hospitable-gratitude-production-41d9b4ce.up.railway.app
+
+## ERD
+
+```mermaid
+erDiagram
+    users ||--o{ bills : memiliki
+    bills ||--o{ bill_members : punya
+    bills ||--o{ items : berisi
+    items ||--o{ item_assignments : dibagi
+    bill_members ||--o{ item_assignments : menanggung
+    users {
+        int id PK
+        string username UK
+        string password_hash
+    }
+    bills {
+        int id PK
+        int owner_id FK
+        string title
+        int tax
+        int discount
+        string receipt_image
+        datetime created_at
+    }
+    bill_members {
+        int id PK
+        int bill_id FK
+        string name
+        boolean is_payer
+        boolean is_paid
+    }
+    items {
+        int id PK
+        int bill_id FK
+        string name
+        int price
+        int quantity
+    }
+    item_assignments {
+        int item_id PK, FK
+        int member_id PK, FK
+    }
+    audit_logs {
+        int id PK
+        string ip_address
+        string endpoint
+        int status_code
+        datetime created_at
+    }
+```
+
+## Catatan
+Data "Menunggu pembayaran anggota" masih simulasi.
