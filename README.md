@@ -107,3 +107,6 @@ Data "Menunggu pembayaran anggota" masih simulasi.
 - [Risiko Keamanan](docs/keamanan.md)
 - [PRD](docs/PRD.md)
 - [Use Case Diagram](docs/use-case.md)
+
+## Backend online
+- https://split-bill-production-addfb735.up.railway.app
