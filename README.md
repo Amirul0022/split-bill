@@ -96,3 +96,12 @@ erDiagram
 
 ## Catatan
 Data "Menunggu pembayaran anggota" masih simulasi.
+
+## Fitur tambahan
+- Evaluator total struk (simulasi) dengan retry dan fallback
+- Audit log request
+
+## Dokumen
+- [Dokumentasi API](docs/API.md)
+- [Class Diagram](docs/class-diagram.md)
+- [Risiko Keamanan](docs/keamanan.md)
