@@ -23,3 +23,5 @@ def health():
     return {"status": "ok", "database": "terhubung"}
 from presentation.receipts import router as receipt_router
 app.include_router(receipt_router)
+from presentation.reports import router as report_router
+app.include_router(report_router)
