@@ -21,3 +21,5 @@ def health():
     with engine.connect() as conn:
         conn.execute(text("SELECT 1"))
     return {"status": "ok", "database": "terhubung"}
+from presentation.receipts import router as receipt_router
+app.include_router(receipt_router)
