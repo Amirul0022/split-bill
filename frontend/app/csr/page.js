@@ -7,7 +7,7 @@ export default function CsrPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:8000/api/bills")
+    fetch((process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000") + "/api/bills")
       .then((res) => {
         if (!res.ok) throw new Error();
         return res.json();

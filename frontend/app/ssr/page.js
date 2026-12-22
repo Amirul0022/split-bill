@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 
 async function getBills() {
   try {
-    const res = await fetch("http://127.0.0.1:8000/api/bills", { cache: "no-store" });
+    const res = await fetch((process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000") + "/api/bills", { cache: "no-store" });
     return res.ok ? await res.json() : null;
   } catch {
     return null;

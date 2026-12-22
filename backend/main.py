@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
@@ -8,7 +9,7 @@ from presentation.handlers import register_handlers
 from presentation.routes import router
 
 app = FastAPI(title="Split Bill API")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:3000"],
+app.add_middleware(CORSMiddleware, allow_origins=os.getenv("FRONTEND_URL", "http://localhost:3000").split(","),
                    allow_methods=["*"], allow_headers=["*"])
 app.middleware("http")(audit_middleware)
 register_handlers(app)
