@@ -39,4 +39,4 @@ setInterval(() => {
   io.emit("push", `[${now()}] ${STATUS[tick++ % STATUS.length]}`);
 }, 5000);
 
-server.listen(3001, () => console.log("Monitoring: http://localhost:3001"));
+server.listen(process.env.PORT || 3001, () => console.log("Monitoring: http://localhost:3001"));
