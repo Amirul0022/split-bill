@@ -105,3 +105,5 @@ Data "Menunggu pembayaran anggota" masih simulasi.
 - [Dokumentasi API](docs/API.md)
 - [Class Diagram](docs/class-diagram.md)
 - [Risiko Keamanan](docs/keamanan.md)
+- [PRD](docs/PRD.md)
+- [Use Case Diagram](docs/use-case.md)

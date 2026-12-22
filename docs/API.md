@@ -1,4 +1,4 @@
-# Dokumentasi API Split Bill
+﻿# Dokumentasi API Split Bill
 
 Dokumentasi interaktif tersedia di `/docs` pada alamat backend.
 
@@ -17,7 +17,7 @@ Dokumentasi interaktif tersedia di `/docs` pada alamat backend.
 | POST | `/api/bills/{bill_id}/evaluate?receipt_total=19000` | Bandingkan total tagihan dengan total struk | 200 |
 | GET | `/api/reports/summary` | Ringkasan untuk dashboard | 200 |
 | GET | `/api/reports/csv` | Unduh laporan CSV | 200 |
-| GET | `/api/audit` | Ringkasan dan 50 riwayat request terakhir | 200 |
+| GET | `/api/audit` | Ringkasan dan 50 riwayat request terakhir (wajib header X-Audit-Key) | 200 |
 
 ## Isi request tambah/ubah tagihan
 
@@ -55,3 +55,4 @@ Response: `grade` (A-D), `similarity_score` (0-1), `notes`, `source` (`primary` 
 | 404 | Data tidak ditemukan | `error` atau `detail` (struk) |
 | 422 | Format input tidak valid | `detail` |
 | 500 | Kesalahan sistem | `error` |
+
