@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitoring Split Bill</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 30px auto; padding: 0 16px; }
+    ul { border: 1px solid #ccc; height: 220px; overflow-y: auto; padding: 8px 24px; }
+  </style>
+</head>
+<body>
+  <h1>Monitoring Split Bill</h1>
+  <p>Status koneksi: <b id="status">Menghubungkan...</b></p>
+  <p>Pengguna online: <b id="online">0</b></p>
+  <p>Data otomatis (tiap 5 detik): <b id="push">-</b></p>
+  <h3>Riwayat pesan</h3>
+  <ul id="history"></ul>
+  <form id="form">
+    <input id="text" placeholder="Tulis pesan" maxlength="200">
+    <button>Kirim</button>
+  </form>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const el = (id) => document.getElementById(id);
+    socket.on("connect", () => (el("status").textContent = "Terhubung"));
+    socket.on("disconnect", () => (el("status").textContent = "Terputus"));
+    socket.on("online", (total) => (el("online").textContent = total));
+    socket.on("push", (data) => (el("push").textContent = data));
+    socket.on("message", (text) => {
+      const item = document.createElement("li");
+      item.textContent = text;
+      el("history").appendChild(item);
+      el("history").scrollTop = el("history").scrollHeight;
+    });
+    el("form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      socket.emit("message", el("text").value);
+      el("text").value = "";
+    });
+  </script>
+</body>
+</html>
