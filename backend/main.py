@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from data_access.database import engine
 from presentation.audit import audit_middleware, router as audit_router
+from presentation.evaluation import router as evaluation_router
 from presentation.handlers import register_handlers
 from presentation.routes import router
 
@@ -13,6 +14,7 @@ app.middleware("http")(audit_middleware)
 register_handlers(app)
 app.include_router(router)
 app.include_router(audit_router)
+app.include_router(evaluation_router)
 
 @app.get("/health")
 def health():
