@@ -110,3 +110,7 @@ Data "Menunggu pembayaran anggota" masih simulasi.
 
 ## Backend online
 - https://split-bill-production-addfb735.up.railway.app
+
+## Tambahan
+- Halaman Monitoring: /monitor (menampilkan server WebSocket)
+- NEXT_PUBLIC_API_URL: alamat backend (frontend)
