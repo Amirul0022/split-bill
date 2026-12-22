@@ -87,7 +87,7 @@ export default function BillsPage() {
   const field = (label, value, onChange, type = "text") => (
     <label>
       {label}
-      <input style={box} type={type} min={0} required value={value} onChange={(e) => onChange(e.target.value)} />
+      <input style={box} type={type === "angka" ? "text" : type} inputMode={type === "angka" ? "numeric" : undefined} required value={value} onChange={(e) => onChange(type === "angka" ? e.target.value.replace(/\D/g, "") : e.target.value)} />
     </label>
   );
 
@@ -136,8 +136,8 @@ export default function BillsPage() {
           <fieldset key={i}>
             <legend>Menu {i + 1}</legend>
             {field("Nama menu", item.name, (v) => setItem(i, "name", v))}
-            {field("Harga satuan", item.price, (v) => setItem(i, "price", v), "number")}
-            {field("Jumlah", item.quantity, (v) => setItem(i, "quantity", v), "number")}
+            {field("Harga satuan", item.price, (v) => setItem(i, "price", v), "angka")}
+            {field("Jumlah", item.quantity, (v) => setItem(i, "quantity", v), "angka")}
             <p>Dipesan oleh (boleh lebih dari satu):</p>
             {names.map((n, j) => (
               <label key={j} style={{ marginRight: 12 }}>
@@ -151,8 +151,8 @@ export default function BillsPage() {
           </fieldset>
         ))}
         <p><button type="button" onClick={() => set("items", [...form.items, emptyItem])}>Tambah menu</button></p>
-        {field("Pajak dan layanan (Rp)", form.tax, (v) => set("tax", v), "number")}
-        {field("Diskon (Rp)", form.discount, (v) => set("discount", v), "number")}
+        {field("Pajak dan layanan (Rp)", form.tax, (v) => set("tax", v), "angka")}
+        {field("Diskon (Rp)", form.discount, (v) => set("discount", v), "angka")}
         <button>Simpan tagihan</button> {editId && <button type="button" onClick={reset}>Batal</button>}
       </form>
     </>
