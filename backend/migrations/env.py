@@ -18,8 +18,8 @@ if config.config_file_name is not None:
 # for 'autogenerate' support
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
-from data_access.database import Base, engine
-from data_access import models
+from data_access.database import Base, engine  # noqa: E402
+from data_access import models  # noqa: E402, F401
 config.set_main_option('sqlalchemy.url', engine.url.render_as_string(hide_password=False))
 target_metadata = Base.metadata
 

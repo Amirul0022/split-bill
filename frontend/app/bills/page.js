@@ -1,19 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
+import { api, request } from "../lib/api";
 
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 const emptyItem = { name: "", price: "", quantity: 1, members: [] };
 const emptyForm = { title: "", members: "", payer: "", tax: 0, discount: 0, items: [emptyItem] };
 const rp = (n) => "Rp" + n.toLocaleString("id-ID");
 const box = { display: "block", width: "100%", padding: 6, margin: "4px 0 10px", boxSizing: "border-box" };
-
-async function api(path, options) {
-  const res = await fetch(API + path, options);
-  if (res.status === 204) return null;
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || (typeof data.detail === "string" ? data.detail : "Periksa kembali isian"));
-  return data;
-}
 
 export default function BillsPage() {
   const [bills, setBills] = useState([]);
@@ -22,11 +14,30 @@ export default function BillsPage() {
   const [detail, setDetail] = useState(null);
   const [message, setMessage] = useState("");
   const [version, setVersion] = useState(0);
+  const [receipt, setReceipt] = useState("");
   const names = form.members.split(",").map((n) => n.trim()).filter(Boolean);
 
   const run = (task) => task().catch((e) => setMessage(e.message));
   const load = () => run(async () => setBills(await api("/api/bills")));
   useEffect(() => { load(); }, []);
+
+  // foto struk diambil dengan token, tidak bisa lewat <img src> biasa
+  const detailId = detail?.id;
+  useEffect(() => {
+    setReceipt("");
+    if (!detailId) return;
+    let url = "";
+    let cancelled = false;
+    run(async () => {
+      const res = await request(`/api/bills/${detailId}/receipt`);
+      if (!res.ok) return;
+      const blob = await res.blob();
+      if (cancelled) return;
+      url = URL.createObjectURL(blob);
+      setReceipt(url);
+    });
+    return () => { cancelled = true; URL.revokeObjectURL(url); };
+  }, [detailId, version]);
 
   const set = (key, value) => setForm({ ...form, [key]: value });
   const setItem = (index, key, value) =>
@@ -109,15 +120,14 @@ export default function BillsPage() {
           <p>Total {rp(detail.total)}, dibayar dulu oleh {detail.payer}</p>
           <ul>
             {Object.entries(detail.totals).map(([name, total]) => (
-              <li key={name}>{name}: {rp(total)}{name !== detail.payer && ` (transfer ke ${detail.payer})`}</li>
+              <li key={name}>{name}: {rp(total)}{name !== detail.payer && total > 0 && ` (transfer ke ${detail.payer})`}</li>
             ))}
           </ul>
           <button onClick={edit}>Ubah</button> <button onClick={remove}>Hapus</button>
           <p>
             <label>Foto struk (JPG/PNG, maks. 2 MB) <input type="file" accept="image/png,image/jpeg" onChange={(e) => upload(e.target.files[0])} /></label>
           </p>
-          <img key={`${detail.id}-${version}`} src={`${API}/api/bills/${detail.id}/receipt?v=${version}`}
-            alt="Struk" style={{ maxWidth: "100%" }} onError={(e) => (e.target.style.display = "none")} />
+          {receipt && <img src={receipt} alt="Struk" style={{ maxWidth: "100%" }} />}
         </section>
       )}
 
