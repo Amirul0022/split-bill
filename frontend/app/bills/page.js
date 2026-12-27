@@ -109,7 +109,7 @@ export default function BillsPage() {
           <p>Total {rp(detail.total)}, dibayar dulu oleh {detail.payer}</p>
           <ul>
             {Object.entries(detail.totals).map(([name, total]) => (
-              <li key={name}>{name}: {rp(total)}{name !== detail.payer && ` (transfer ke ${detail.payer})`}</li>
+              <li key={name}>{name}: {rp(total)}{name !== detail.payer && total > 0 && ` (transfer ke ${detail.payer})`}</li>
             ))}
           </ul>
           <button onClick={edit}>Ubah</button> <button onClick={remove}>Hapus</button>
