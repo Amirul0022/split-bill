@@ -22,6 +22,7 @@ export default async function SsrPage() {
   return (
     <>
       <h1>Daftar Tagihan (SSR)</h1>
+      <p>Data diambil di server sebelum halaman dikirim (server-side rendering).</p>
       {bills ? <BillList bills={bills} /> : <p>Gagal mengambil data dari API.</p>}
     </>
   );

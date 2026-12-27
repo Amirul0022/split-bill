@@ -1,22 +1,32 @@
-body { background: #e8f4f1; color: #1f2d2b; font-family: "Segoe UI", sans-serif !important; }
-nav { display: flex; gap: 6px; flex-wrap: wrap; background: #0f766e; padding: 10px; border-radius: 14px; font-size: 0; }
-nav a { color: white; text-decoration: none; padding: 7px 14px; border-radius: 8px; font-size: 15px; }
-nav a:hover { background: #115e59; }
-main { background: white; margin-top: 16px; padding: 8px 24px 24px; border-radius: 14px; border-top: 6px solid #f59e0b; }
-h1 { color: #0f766e; }
-h2 { border-bottom: 2px dashed #cbd5d1; padding-bottom: 6px; }
-input:not([type="checkbox"]):not([type="file"]), select { border: 1px solid #b6ccc7; border-radius: 8px; font: inherit; }
-input:focus, select:focus { outline: 2px solid #14b8a6; }
-button { background: #0f766e; color: white; border: 0; border-radius: 8px; padding: 7px 14px; margin: 2px; cursor: pointer; }
+:root { --tinta: #173b39; --hijau: #0f766e; --kertas: #fffdf8; --meja: #dce9e4; --kuning: #f2a93b; --garis: #b9cbc5; }
+html { background: var(--meja); }
+body { color: var(--tinta); font-family: "Segoe UI", system-ui, sans-serif !important; max-width: 720px !important; font-variant-numeric: tabular-nums; line-height: 1.5; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; background: var(--tinta); padding: 10px 14px; border-radius: 14px; font-size: 0; }
+nav::before { content: "Split Bill"; font-size: 19px; font-weight: 800; color: var(--kuning); margin-right: auto; padding-right: 12px; }
+nav a, nav button { color: white; text-decoration: none; padding: 7px 11px; border-radius: 8px; font-size: 14px; }
+nav a:hover, nav button:hover { background: var(--hijau); }
+nav button { background: transparent; border: 1px solid #ffffff55; }
+main { position: relative; background: var(--kertas); margin: 18px 0 30px; padding: 12px 28px 26px; border-radius: 14px 14px 0 0; }
+main::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; background: linear-gradient(45deg, transparent 33.3%, var(--kertas) 33.3% 66.6%, transparent 66.6%) 0 -10px / 20px 20px repeat-x; }
+h1 { font-size: 30px; letter-spacing: -0.5px; margin: 14px 0 12px; }
+h2 { font-size: 20px; border-bottom: 2px dashed var(--garis); padding-bottom: 6px; }
+a { color: var(--hijau); }
+input:not([type="checkbox"]):not([type="file"]), select { border: 1px solid var(--garis); border-radius: 8px; font: inherit; background: white; color: inherit; }
+input[type="checkbox"] { accent-color: var(--hijau); }
+button { font: inherit; font-size: 14px; background: var(--hijau); color: white; border: 0; border-radius: 8px; padding: 8px 16px; margin: 2px; cursor: pointer; }
 button:hover { filter: brightness(1.15); }
-section { background: #f0faf8; border-radius: 12px; padding: 4px 16px 16px; }
-section > button + button { background: #dc2626; }
-fieldset { border: 1px solid #b6ccc7; border-radius: 12px; margin-bottom: 10px; }
-legend { color: #0f766e; font-weight: bold; }
-li { margin-bottom: 4px; }
-h1 + ul { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-h1 + ul li { background: #fef3c7; border-radius: 10px; padding: 14px; font-weight: 600; }
-th { background: #0f766e; color: white; }
-tr:nth-child(even) td { background: #f0faf8; }
-a { color: #0f766e; }
-section img { display: block; max-height: 360px; border-radius: 10px; }
+button:disabled { opacity: 0.6; cursor: wait; }
+:focus-visible { outline: 3px solid var(--kuning); outline-offset: 2px; }
+section { background: #eef6f3; border: 1px dashed var(--garis); border-radius: 12px; padding: 4px 18px 18px; }
+section > button + button { background: #c2362b; }
+section img { display: block; max-width: 100%; max-height: 360px; border-radius: 10px; }
+fieldset { border: 1px solid var(--garis); border-radius: 12px; margin-bottom: 12px; }
+legend { color: var(--hijau); font-weight: 700; }
+main > ul { list-style: none; padding: 0; }
+main > ul > li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--garis); }
+h1 + ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+h1 + ul > li { display: block; background: #fdf0d5; border: 0; border-left: 4px solid var(--kuning); border-radius: 8px; padding: 14px; font-weight: 600; }
+table { font-size: 15px; }
+th { background: var(--tinta); color: white; }
+th, td { border-color: var(--garis) !important; }
+@media (max-width: 520px) { main { padding: 8px 16px 20px; } nav::before { width: 100%; } }

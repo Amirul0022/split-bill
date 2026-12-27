@@ -14,5 +14,5 @@ export default function MonitorPage() {
   }, []);
 
   if (!src) return <p>Memuat...</p>;
-  return <iframe src={src} title="Monitoring Split Bill" style={{ width: "100%", height: 600, border: 0, marginTop: 16 }} />;
+  return <iframe src={src} title="Monitoring Split Bill" style={{ width: "100%", height: 780, border: 0, marginTop: 16 }} />;
 }
