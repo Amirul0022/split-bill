@@ -1,6 +1,7 @@
-"use client";
+﻿"use client";
 import { useState } from "react";
 import { api, setToken } from "../lib/api";
+import Tandai from "../components/Tandai";
 
 export default function LoginPage() {
   const [register, setRegister] = useState(false);
@@ -30,7 +31,7 @@ export default function LoginPage() {
 
   return (
     <>
-      <h1>{register ? "Daftar akun" : "Masuk"}</h1>
+      <h1><Tandai>{register ? "Daftar akun" : "Masuk"}</Tandai></h1>
       <form onSubmit={submit}>
         <label>
           Username (3-30 karakter: huruf, angka, atau _)
@@ -49,3 +50,4 @@ export default function LoginPage() {
     </>
   );
 }
+

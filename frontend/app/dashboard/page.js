@@ -1,6 +1,8 @@
+﻿
 "use client";
 import { useEffect, useState } from "react";
 import { request } from "../lib/api";
+import Tandai from "../components/Tandai";
 
 const rp = (n) => "Rp" + n.toLocaleString("id-ID");
 const cell = { border: "1px solid #ccc", padding: 6, textAlign: "left" };
@@ -38,7 +40,7 @@ export default function DashboardPage() {
 
   return (
     <>
-      <h1>Dashboard</h1>
+      <h1><Tandai>Dashboard</Tandai></h1>
       <ul>
         <li>Jumlah tagihan: {data.bill_count}</li>
         <li>Total pengeluaran: {rp(data.total)}</li>
