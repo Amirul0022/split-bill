@@ -41,7 +41,7 @@ WebSocket:
     python -m pytest -v
 
 ## Online
-- Frontend: https://resilient-smile-production-0c268442.up.railway.app
+- Frontend: https://splitbill-kelompok5.up.railway.app
 - WebSocket: https://hospitable-gratitude-production-41d9b4ce.up.railway.app
 
 ## ERD
@@ -114,3 +114,7 @@ Data "Menunggu pembayaran anggota" masih simulasi.
 ## Tambahan
 - Halaman Monitoring: /monitor (menampilkan server WebSocket)
 - NEXT_PUBLIC_API_URL: alamat backend (frontend)
+
+## Login
+
+Isi `SECRET_TOKEN` (minimal 16 karakter, nilainya sama) di backend dan websocket-server. Buat akun di halaman `/login`.

@@ -2,9 +2,9 @@ from data_access.database import SessionLocal
 from data_access.models import Bill
 
 class ReceiptRepository:
-    def get_filename(self, bill_id):
+    def get_filename(self, bill_id, owner_id):
         with SessionLocal() as db:
-            bill = db.get(Bill, bill_id)
+            bill = db.query(Bill).filter_by(id=bill_id, owner_id=owner_id).first()
             return (bill is not None, bill.receipt_image if bill else None)
 
     def set_filename(self, bill_id, filename):

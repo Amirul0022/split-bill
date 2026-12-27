@@ -12,7 +12,7 @@
 <body>
   <h1>Monitoring Split Bill</h1>
   <p>Status koneksi: <b id="status">Menghubungkan...</b></p>
-  <p>Pengguna online: <b id="online">0</b></p>
+  <p>Pengguna online: <b id="online">0</b> <span id="names"></span></p>
   <p>Data otomatis (tiap 5 detik): <b id="push">-</b></p>
   <h3>Riwayat pesan</h3>
   <ul id="history"></ul>
@@ -23,11 +23,16 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
-    const socket = io();
+    const token = new URLSearchParams(location.hash.slice(1)).get("token");
+    const socket = io({ auth: { token } });
     const el = (id) => document.getElementById(id);
     socket.on("connect", () => (el("status").textContent = "Terhubung"));
     socket.on("disconnect", () => (el("status").textContent = "Terputus"));
-    socket.on("online", (total) => (el("online").textContent = total));
+    socket.on("connect_error", (error) => (el("status").textContent = error.message));
+    socket.on("online", (names) => {
+      el("online").textContent = names.length;
+      el("names").textContent = `(${names.join(", ")})`;
+    });
     socket.on("push", (data) => (el("push").textContent = data));
     socket.on("message", (text) => {
       const item = document.createElement("li");

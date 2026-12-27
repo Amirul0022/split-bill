@@ -1,8 +1,9 @@
 from pathlib import Path
 from uuid import uuid4
-from fastapi import APIRouter, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from data_access.receipt_repository import ReceiptRepository
+from presentation.auth import current_user
 
 router = APIRouter(prefix="/api/bills", tags=["receipts"])
 repository = ReceiptRepository()
@@ -10,8 +11,9 @@ UPLOAD_DIR = Path(__file__).resolve().parents[1] / "uploads"
 MAX_SIZE = 2 * 1024 * 1024
 
 @router.post("/{bill_id}/receipt")
-def upload_receipt(bill_id: int, file: UploadFile = File(...)):
-    found, old = repository.get_filename(bill_id)
+def upload_receipt(bill_id: int, file: UploadFile = File(...),
+                   user_id: int = Depends(current_user)):
+    found, old = repository.get_filename(bill_id, user_id)
     if not found:
         raise HTTPException(404, "Tagihan tidak ditemukan")
     content = file.file.read(MAX_SIZE + 1)
@@ -32,8 +34,8 @@ def upload_receipt(bill_id: int, file: UploadFile = File(...)):
     return {"message": "Struk tersimpan"}
 
 @router.get("/{bill_id}/receipt")
-def get_receipt(bill_id: int):
-    _, filename = repository.get_filename(bill_id)
+def get_receipt(bill_id: int, user_id: int = Depends(current_user)):
+    _, filename = repository.get_filename(bill_id, user_id)
     if not filename or not (UPLOAD_DIR / filename).exists():
         raise HTTPException(404, "Belum ada struk")
     return FileResponse(UPLOAD_DIR / filename)

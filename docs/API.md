@@ -1,4 +1,4 @@
-﻿# Dokumentasi API Split Bill
+# Dokumentasi API Split Bill
 
 Dokumentasi interaktif tersedia di `/docs` pada alamat backend.
 
@@ -56,3 +56,8 @@ Response: `grade` (A-D), `similarity_score` (0-1), `notes`, `source` (`primary` 
 | 422 | Format input tidak valid | `detail` |
 | 500 | Kesalahan sistem | `error` |
 
+## Autentikasi
+
+- `POST /api/auth/register` dan `POST /api/auth/login`, isi `{"username", "password"}`, hasil `{"token", "username"}`.
+- Semua `/api/bills` dan `/api/reports` wajib header `Authorization: Bearer <token>`. Tanpa token: 401.
+- Pengguna hanya bisa mengakses tagihan miliknya (milik orang lain: 404).

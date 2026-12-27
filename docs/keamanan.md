@@ -1,4 +1,4 @@
-﻿# Risiko Keamanan
+# Risiko Keamanan
 
 ## Sudah ditangani
 - Endpoint /api/audit hanya bisa diakses dengan kunci admin.
@@ -15,3 +15,7 @@
 | Tidak ada rate limit | Server bisa dibanjiri request | Pasang rate limiting |
 | `simulate_failures` terbuka | Request bisa sengaja dibuat lambat | Hanya aktifkan saat pengujian |
 
+## Login (pembaruan)
+
+- Risiko akses tanpa akun ditangani: password di-hash dengan scrypt, token ditandatangani HMAC (SECRET_TOKEN) dan berlaku 7 hari.
+- Risiko tersisa: belum ada pembatasan percobaan login, dan token disimpan di cookie yang dapat dibaca JavaScript.

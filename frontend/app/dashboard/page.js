@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
+import { request } from "../lib/api";
 
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 const rp = (n) => "Rp" + n.toLocaleString("id-ID");
 const cell = { border: "1px solid #ccc", padding: 6, textAlign: "left" };
 
@@ -10,7 +10,7 @@ export default function DashboardPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch(`${API}/api/reports/summary`)
+    request("/api/reports/summary")
       .then((res) => {
         if (!res.ok) throw new Error();
         return res.json();
@@ -18,6 +18,20 @@ export default function DashboardPage() {
       .then(setData)
       .catch(() => setError("Gagal mengambil data dari API."));
   }, []);
+
+  const download = async () => {
+    try {
+      const res = await request("/api/reports/csv");
+      if (!res.ok) throw new Error();
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(await res.blob());
+      link.download = "laporan.csv";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    } catch {
+      setError("Gagal mengunduh laporan.");
+    }
+  };
 
   if (error) return <p>{error}</p>;
   if (!data) return <p>Memuat data...</p>;
@@ -52,7 +66,7 @@ export default function DashboardPage() {
           ))}
         </tbody>
       </table>
-      <p><a href={`${API}/api/reports/csv`}>Unduh laporan CSV</a></p>
+      <p><button onClick={download}>Unduh laporan CSV</button></p>
     </>
   );
 }

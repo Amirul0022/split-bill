@@ -1,18 +1,19 @@
-from data_access.models import Bill, BillMember, Item, ItemAssignment, User
+from data_access.models import Bill, BillMember, Item, ItemAssignment
 
 class BillRepository:
-    def __init__(self, db):
+    def __init__(self, db, owner_id):
         self.db = db
+        self.owner_id = owner_id
 
     def list(self):
-        return self.db.query(Bill).order_by(Bill.id.desc()).all()
+        return self.db.query(Bill).filter_by(owner_id=self.owner_id).order_by(Bill.id.desc()).all()
 
     def get(self, bill_id):
-        return self.db.get(Bill, bill_id)
+        return self.db.query(Bill).filter_by(id=bill_id, owner_id=self.owner_id).first()
 
     def save(self, data, bill=None):
         if bill is None:
-            bill = Bill(owner_id=self._default_user().id)
+            bill = Bill(owner_id=self.owner_id)
             self.db.add(bill)
         else:
             self._clear(bill)
@@ -40,12 +41,3 @@ class BillRepository:
         self.db.flush()
         bill.members = []
         self.db.flush()
-
-    def _default_user(self):
-        # sementara, sampai fitur login dibuat
-        user = self.db.query(User).filter_by(username="demo").first()
-        if user is None:
-            user = User(username="demo", password_hash="belum-ada-login")
-            self.db.add(user)
-            self.db.flush()
-        return user

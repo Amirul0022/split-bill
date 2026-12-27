@@ -3,14 +3,15 @@ from fastapi import APIRouter, Depends
 from business_logic.bill_service import BillService
 from data_access.database import SessionLocal
 from data_access.repository import BillRepository
+from presentation.auth import current_user
 from presentation.schemas import BillIn
 
 router = APIRouter(prefix="/api/bills", tags=["bills"])
 
-def get_service():
+def get_service(user_id: int = Depends(current_user)):
     db = SessionLocal()
     try:
-        yield BillService(BillRepository(db))
+        yield BillService(BillRepository(db, user_id))
     finally:
         db.close()
 
