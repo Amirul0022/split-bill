@@ -11,7 +11,12 @@
 </head>
 <body>
   <h1>Monitoring Split Bill</h1>
-  <p>Status koneksi: <b id="status">Menghubungkan...</b></p>
+  <form id="join">
+    <input id="room" placeholder="Kode ruang, mis. kelompok5" required minlength="3" maxlength="30" pattern="[A-Za-z0-9\-]+">
+    <button>Gabung</button>
+  </form>
+  <p>Ruang: <b id="current">belum bergabung</b></p>
+  <p>Status koneksi: <b id="status">Masukkan kode ruang</b></p>
   <p>Pengguna online: <b id="online">0</b> <span id="names"></span></p>
   <p>Data otomatis (tiap 5 detik): <b id="push">-</b></p>
   <h3>Riwayat pesan</h3>
@@ -24,7 +29,7 @@
   <script src="/socket.io/socket.io.js"></script>
   <script>
     const token = new URLSearchParams(location.hash.slice(1)).get("token");
-    const socket = io({ auth: { token } });
+    const socket = io({ autoConnect: false });
     const el = (id) => document.getElementById(id);
     socket.on("connect", () => (el("status").textContent = "Terhubung"));
     socket.on("disconnect", () => (el("status").textContent = "Terputus"));
@@ -39,6 +44,18 @@
       item.textContent = text;
       el("history").appendChild(item);
       el("history").scrollTop = el("history").scrollHeight;
+    });
+    el("join").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const room = el("room").value.trim().toLowerCase();
+      socket.disconnect();
+      el("history").textContent = "";
+      el("online").textContent = "0";
+      el("names").textContent = "";
+      el("current").textContent = room;
+      el("status").textContent = "Menghubungkan...";
+      socket.auth = { token, room };
+      socket.connect();
     });
     el("form").addEventListener("submit", (event) => {
       event.preventDefault();

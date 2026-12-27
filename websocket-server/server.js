@@ -13,7 +13,9 @@ const io = new Server(server, { cors: { origin: "http://localhost:3000" } });
 app.use(express.static(path.join(__dirname, "public")));
 
 const now = () => new Date().toLocaleTimeString("en-GB");
-const online = () => [...new Set([...io.of("/").sockets.values()].map((s) => s.data.user))];
+// hanya socket di ruang yang sama
+const members = (room) => [...io.of("/").sockets.values()].filter((s) => s.data.room === room);
+const online = (room) => [...new Set(members(room).map((s) => s.data.user))];
 const STATUS = [
   "Menunggu pembayaran anggota",
   "Cek kembali rincian tagihan",
@@ -22,23 +24,30 @@ const STATUS = [
 let tick = 0;
 
 io.use((socket, next) => {
-  socket.data.user = readToken(socket.handshake.auth.token, SECRET);
-  next(socket.data.user ? undefined : new Error("Silakan masuk dulu"));
+  const { token, room } = socket.handshake.auth;
+  socket.data.user = readToken(token, SECRET);
+  if (!socket.data.user) return next(new Error("Silakan masuk dulu"));
+  socket.data.room = String(room || "").trim().toLowerCase();
+  if (!/^[a-z0-9-]{3,30}$/.test(socket.data.room)) return next(new Error("Kode ruang tidak valid"));
+  next();
 });
 
 io.on("connection", (socket) => {
-  const { user } = socket.data;
-  io.emit("online", online());
-  io.emit("message", `[${now()}] ${user} bergabung.`);
+  const { user, room } = socket.data;
+  const send = (event, data) => members(room).forEach((s) => s.emit(event, data));
+  // "bergabung" dan "keluar" hanya untuk tab pertama dan terakhir milik akun ini
+  const tabs = () => members(room).filter((s) => s.data.user === user).length;
+  send("online", online(room));
+  if (tabs() === 1) send("message", `[${now()}] ${user} bergabung.`);
 
   socket.on("message", (text) => {
     if (typeof text !== "string" || !text.trim()) return;
-    io.emit("message", `[${now()}] ${user}: ${text.trim().slice(0, 200)}`);
+    send("message", `[${now()}] ${user}: ${text.trim().slice(0, 200)}`);
   });
 
   socket.on("disconnect", () => {
-    io.emit("online", online());
-    io.emit("message", `[${now()}] ${user} keluar.`);
+    send("online", online(room));
+    if (tabs() === 0) send("message", `[${now()}] ${user} keluar.`);
   });
 });
 
