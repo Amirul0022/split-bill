@@ -20,6 +20,7 @@ export default function CsrPage() {
   return (
     <>
       <h1>Daftar Tagihan (CSR)</h1>
+      <p>Data diambil oleh browser setelah halaman tampil (client-side rendering).</p>
       {error ? <p>{error}</p> : bills ? <BillList bills={bills} /> : <p>Memuat data...</p>}
     </>
   );
