@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { api, request } from "../lib/api";
 import { Avatar, Banner } from "../components/Hiasan";
+import CekStruk from "../components/CekStruk";
 
 const emptyItem = { name: "", price: "", quantity: 1, members: [] };
 const emptyForm = { title: "", members: [], payer: "", tax: 0, discount: 0, items: [emptyItem] };
@@ -195,6 +196,7 @@ export default function BillsPage() {
               </label>
               {receipt && <img src={receipt} alt="Struk" className="foto" />}
             </section>
+            <CekStruk key={`${detail.id}-${detail.total}`} billId={detail.id} />
             <div className="deret"><button className="tombol" onClick={edit}>Ubah</button><button className="tombol bahaya" onClick={remove}>Hapus</button></div>
           </div>
         </div>

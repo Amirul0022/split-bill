@@ -20,3 +20,9 @@ class ProportionalCharge(IChargeStrategy):
 class EqualCharge(IChargeStrategy):
     def split(self, charge, subtotals):
         return divide(charge, [1 if s > 0 else 0 for s in subtotals])
+
+class HighestSpenderCharge(IChargeStrategy):
+    """Pajak/diskon ditanggung anggota dengan pesanan terbesar."""
+    def split(self, charge, subtotals):
+        top = subtotals.index(max(subtotals))
+        return [charge if i == top else 0 for i in range(len(subtotals))]
