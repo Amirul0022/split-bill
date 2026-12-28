@@ -1,5 +1,6 @@
 from datetime import datetime
-from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Boolean
+from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Boolean, LargeBinary
+from sqlalchemy.dialects.mysql import MEDIUMBLOB
 from sqlalchemy.orm import relationship
 from data_access.database import Base
 
@@ -20,6 +21,7 @@ class Bill(Base):
     created_at = Column(DateTime, default=datetime.now)
     members = relationship("BillMember", cascade="all, delete-orphan")
     items = relationship("Item", cascade="all, delete-orphan")
+    receipt_file = relationship("ReceiptFile", cascade="all, delete-orphan", uselist=False)
 
 class BillMember(Base):
     __tablename__ = "bill_members"
@@ -42,6 +44,15 @@ class ItemAssignment(Base):
     __tablename__ = "item_assignments"
     item_id = Column(Integer, ForeignKey("items.id"), primary_key=True)
     member_id = Column(Integer, ForeignKey("bill_members.id"), primary_key=True)
+
+class ReceiptFile(Base):
+    __tablename__ = "receipt_files"
+    bill_id = Column(Integer, ForeignKey("bills.id"), primary_key=True)
+    filename = Column(String(255), nullable=False)
+    mime_type = Column(String(50), nullable=False)
+    size = Column(Integer, nullable=False)
+    content = Column(LargeBinary().with_variant(MEDIUMBLOB(), "mysql"), nullable=False)
+    uploaded_at = Column(DateTime, default=datetime.now, nullable=False)
 
 class AuditLog(Base):
     __tablename__ = "audit_logs"
