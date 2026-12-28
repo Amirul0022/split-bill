@@ -13,6 +13,6 @@ export default function MonitorPage() {
     else setSrc(`${SERVER}/#token=${token}`);
   }, []);
 
-  if (!src) return <p>Memuat...</p>;
-  return <iframe src={src} title="Monitoring Split Bill" style={{ width: "100%", height: 780, border: 0, marginTop: 16 }} />;
+  if (!src) return <div className="kartu kosong">Memuat...</div>;
+  return <iframe src={src} title="Monitoring Split Bill" className="pantau" />;
 }

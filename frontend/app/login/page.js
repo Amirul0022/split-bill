@@ -1,15 +1,17 @@
-﻿"use client";
+"use client";
 import { useState } from "react";
 import { api, setToken } from "../lib/api";
 import Tandai from "../components/Tandai";
+import { IlustrasiTeman } from "../components/Hiasan";
+import Cerita from "../components/Cerita";
 
 export default function LoginPage() {
   const [register, setRegister] = useState(false);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [lihat, setLihat] = useState(false);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const box = { display: "block", width: "100%", padding: 8, margin: "4px 0 12px", boxSizing: "border-box" };
 
   const submit = async (event) => {
     event.preventDefault();
@@ -28,26 +30,41 @@ export default function LoginPage() {
       setBusy(false);
     }
   };
+  const pilih = (daftar) => { setRegister(daftar); setMessage(""); };
 
   return (
     <>
-      <h1><Tandai>{register ? "Daftar akun" : "Masuk"}</Tandai></h1>
-      <form onSubmit={submit}>
-        <label>
-          Username (3-30 karakter: huruf, angka, atau _)
-          <input style={box} required pattern="[A-Za-z0-9_]{3,30}" autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} />
-        </label>
-        <label>
-          Password (minimal 8 karakter)
-          <input style={box} required type="password" minLength={8} maxLength={72} autoComplete={register ? "new-password" : "current-password"} value={password} onChange={(e) => setPassword(e.target.value)} />
-        </label>
-        <p role="alert">{message}</p>
-        <button disabled={busy}>{busy ? "Memproses..." : register ? "Daftar" : "Masuk"}</button>{" "}
-        <button type="button" onClick={() => { setRegister(!register); setMessage(""); }}>
-          {register ? "Sudah punya akun" : "Buat akun baru"}
-        </button>
-      </form>
+      <div className="masuk-layar">
+        <div className="masuk-cerita">
+          <span className="logo gelap">Split<b>Bill</b></span>
+          <IlustrasiTeman className="masuk-gambar" />
+          <p className="slogan">Makan bareng, hitungnya <Tandai>gampang.</Tandai></p>
+        </div>
+        <div className="masuk-form">
+          <form onSubmit={submit}>
+            <div className="tab">
+              <button type="button" aria-pressed={!register} onClick={() => pilih(false)}>Masuk</button>
+              <button type="button" aria-pressed={register} onClick={() => pilih(true)}>Daftar</button>
+            </div>
+            <h1>{register ? "Buat akun" : "Halo lagi!"}</h1>
+            <label>
+              Username
+              <input required pattern="[A-Za-z0-9_]{3,30}" placeholder="3-30 huruf, angka, atau _" autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} />
+            </label>
+            <label>
+              Password
+              <input required type={lihat ? "text" : "password"} minLength={8} maxLength={72} placeholder="Minimal 8 karakter" autoComplete={register ? "new-password" : "current-password"} value={password} onChange={(e) => setPassword(e.target.value)} />
+            </label>
+            <label className="centang">
+              <input type="checkbox" checked={lihat} onChange={(e) => setLihat(e.target.checked)} /> Tampilkan password
+            </label>
+            <p role="alert" className="galat">{message}</p>
+            <button className="tombol mangga lebar" disabled={busy}>{busy ? "Memproses..." : register ? "Daftar" : "Masuk"}</button>
+          </form>
+          <a href="#cerita" className="gulir">Lihat cara kerjanya ↓</a>
+        </div>
+      </div>
+      <Cerita />
     </>
   );
 }
-

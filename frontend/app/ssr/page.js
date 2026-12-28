@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import BillList from "../components/BillList";
+import { Banner } from "../components/Hiasan";
 
 export const dynamic = "force-dynamic";
 
@@ -21,9 +22,8 @@ export default async function SsrPage() {
   const bills = await getBills(token);
   return (
     <>
-      <h1>Daftar Tagihan (SSR)</h1>
-      <p>Data diambil di server sebelum halaman dikirim (server-side rendering).</p>
-      {bills ? <BillList bills={bills} /> : <p>Gagal mengambil data dari API.</p>}
+      <Banner judul="Daftar Tagihan (SSR)" sub="Data diambil di server sebelum halaman dikirim (server-side rendering)." />
+      {bills ? <BillList bills={bills} /> : <div className="kartu kosong galat">Gagal mengambil data dari API.</div>}
     </>
   );
 }
