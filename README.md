@@ -53,6 +53,7 @@ erDiagram
     bills ||--o{ items : berisi
     items ||--o{ item_assignments : dibagi
     bill_members ||--o{ item_assignments : menanggung
+    bills ||--o| receipt_files : punya
     users {
         int id PK
         string username UK
@@ -84,6 +85,14 @@ erDiagram
     item_assignments {
         int item_id PK, FK
         int member_id PK, FK
+    }
+    receipt_files {
+        int bill_id PK, FK
+        string filename
+        string mime_type
+        int size
+        blob content
+        datetime uploaded_at
     }
     audit_logs {
         int id PK
@@ -118,3 +127,6 @@ Data "Menunggu pembayaran anggota" masih simulasi.
 ## Login
 
 Isi `SECRET_TOKEN` (minimal 16 karakter, nilainya sama) di backend dan websocket-server. Buat akun di halaman `/login`.
+
+## Alasan memilih MySQL
+Data tagihan saling berelasi (tagihan, anggota, menu, pembagian) sehingga butuh foreign key dan transaksi. MySQL mendukung keduanya, mudah dijalankan lokal lewat Laragon, dan tersedia di Railway.

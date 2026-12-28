@@ -24,7 +24,7 @@ def list_bills(service: BillService = Depends(get_service)):
     return service.list()
 
 @router.get("/{bill_id}")
-def get_bill(bill_id: int, method: Literal["proportional", "equal"] = "proportional",
+def get_bill(bill_id: int, method: Literal["proportional", "equal", "highest"] = "proportional",
              service: BillService = Depends(get_service)):
     return service.detail(bill_id, method)
 

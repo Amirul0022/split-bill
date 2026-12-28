@@ -1,6 +1,7 @@
+from business_logic.interfaces import IBillRepository
 from data_access.models import Bill, BillMember, Item, ItemAssignment
 
-class BillRepository:
+class BillRepository(IBillRepository):
     def __init__(self, db, owner_id):
         self.db = db
         self.owner_id = owner_id

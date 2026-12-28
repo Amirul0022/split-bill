@@ -5,6 +5,7 @@
 ```mermaid
 classDiagram
     class BillService {
+        -IBillRepository repository
         +list()
         +create(data)
         +update(bill_id, data)
@@ -12,12 +13,15 @@ classDiagram
         +detail(bill_id, method)
     }
     class BillRepository {
+        -Session db
+        -int owner_id
         +list()
         +get(bill_id)
         +save(data, bill)
         +delete(bill)
     }
     class SplitService {
+        -IChargeStrategy strategy
         +calculate(members, items, tax, discount)
         +transfers(totals, payer)
     }
@@ -33,7 +37,16 @@ classDiagram
         <<interface>>
         +export(bills)
     }
-    BillService --> BillRepository
+    class IBillRepository {
+        <<interface>>
+        +list()
+        +get(bill_id)
+        +save(data, bill)
+        +delete(bill)
+    }
+    IBillRepository <|.. BillRepository
+    BillService --> IBillRepository
+    IChargeStrategy <|.. HighestSpenderCharge
     BillService ..> SplitService
     SplitService --> IChargeStrategy
     IChargeStrategy <|.. ProportionalCharge
@@ -47,6 +60,8 @@ classDiagram
 ```mermaid
 classDiagram
     class EvaluationService {
+        -IAIEvaluator evaluator
+        -IAIEvaluator backup
         +evaluate(bill_total, receipt_total)
     }
     class IAIEvaluator {
@@ -68,4 +83,15 @@ classDiagram
     SimulatedRemoteEvaluator ..> MockAIEvaluator
     EvaluationService ..> GradingSummary
     ILogTracker <|.. MemoryLogTracker
+    class GradingSummary {
+        +str grade
+        +float similarity_score
+        +str notes
+    }
+    class MemoryLogTracker {
+        +int total
+        +Counter status_count
+        +defaultdict endpoints
+        +set unique_ips
+    }
 ```

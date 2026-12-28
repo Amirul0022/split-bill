@@ -9,7 +9,7 @@ Dokumentasi interaktif tersedia di `/docs` pada alamat backend.
 | GET | `/health` | Cek server dan database | 200 |
 | POST | `/api/bills` | Tambah tagihan | 201 |
 | GET | `/api/bills` | Daftar tagihan (`id`, `title`) | 200 |
-| GET | `/api/bills/{bill_id}?method=proportional` | Detail tagihan; `method`: `proportional` atau `equal` | 200 |
+| GET | `/api/bills/{bill_id}?method=proportional` | Detail tagihan; `method`: `proportional`, `equal`, atau `highest` | 200 |
 | PUT | `/api/bills/{bill_id}` | Ubah tagihan | 200 |
 | DELETE | `/api/bills/{bill_id}` | Hapus tagihan | 204 |
 | POST | `/api/bills/{bill_id}/receipt` | Unggah struk (form field `file`, JPG/PNG, maks 2 MB) | 200 |

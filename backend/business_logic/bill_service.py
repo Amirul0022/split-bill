@@ -1,11 +1,13 @@
 from business_logic.exceptions import NotFoundError
+from business_logic.interfaces import IBillRepository
 from business_logic.service import SplitService
-from business_logic.strategies import EqualCharge, ProportionalCharge
+from business_logic.strategies import EqualCharge, HighestSpenderCharge, ProportionalCharge
 
-STRATEGIES = {"proportional": ProportionalCharge, "equal": EqualCharge}
+STRATEGIES = {"proportional": ProportionalCharge, "equal": EqualCharge,
+              "highest": HighestSpenderCharge}
 
 class BillService:
-    def __init__(self, repository):
+    def __init__(self, repository: IBillRepository):
         self.repository = repository
 
     def list(self):
