@@ -177,3 +177,11 @@ th { color: var(--redup); font-size: 12px; }
 }
 .daftar, .form-tagihan { margin-bottom: 24px; }
 @media (max-width: 520px) { .total-besar .banner-gambar { top: 10px; translate: none; width: 68px; } }
+/* layar lebar: kartu diperbesar supaya jarak gesernya panjang */
+@media (min-width: 900px) {
+  .geser { height: 360vh; }
+  .rel { gap: 32px; }
+  .rel article { width: clamp(380px, 38vw, 720px); min-height: min(400px, 56vh); padding: 40px; }
+  .rel article h3 { font-size: 28px; }
+  .rel article p { font-size: 18px; }
+}
